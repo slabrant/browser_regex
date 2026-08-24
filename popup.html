@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Regex Find</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fff;
+    --fg: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #d4d4d4;
+    --field: #fff;
+    --err: #c0392b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #202124;
+      --fg: #e8eaed;
+      --muted: #9aa0a6;
+      --line: #3c4043;
+      --field: #292a2d;
+      --err: #f28b82;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 8px;
+    width: 320px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 13px/1.4 system-ui, -apple-system, sans-serif;
+  }
+  .row { display: flex; align-items: center; gap: 6px; }
+  #q {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--field);
+    color: var(--fg);
+    font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  #q:focus { outline: 2px solid #1a73e8; outline-offset: -1px; }
+  body.error #q { border-color: var(--err); }
+  button {
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--field);
+    color: var(--fg);
+    cursor: pointer;
+    font: 13px/1 system-ui, sans-serif;
+  }
+  button:hover:not(:disabled) { border-color: var(--muted); }
+  button:disabled { opacity: .4; cursor: default; }
+  .foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .flags { display: flex; gap: 8px; }
+  .flags label { cursor: pointer; user-select: none; display: flex; align-items: center; gap: 3px; }
+  .flags code { font-family: ui-monospace, Menlo, monospace; }
+  #status { margin-left: auto; text-align: right; }
+  body.error #status { color: var(--err); }
+</style>
+
+<div class="row">
+  <input id="q" type="text" placeholder="regex" spellcheck="false" autocomplete="off" autofocus>
+  <button id="prev" title="Previous (Shift+Enter)" disabled>^</button>
+  <button id="next" title="Next (Enter)" disabled>v</button>
+</div>
+<div class="foot">
+  <div class="flags">
+    <label title="ignore case"><input type="checkbox" id="f-i"><code>i</code></label>
+    <label title="^ and $ match line breaks"><input type="checkbox" id="f-m"><code>m</code></label>
+    <label title=". matches newlines"><input type="checkbox" id="f-s"><code>s</code></label>
+  </div>
+  <span id="status"></span>
+</div>
+<script src="popup.js"></script>
